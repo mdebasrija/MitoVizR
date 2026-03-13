@@ -8,10 +8,10 @@ library(BioCircos)
 library(DT)
 library(data.table)
 library(stringr)
+library(here
 
 # Fetch data --------------------------------------------------------------
 
-setwd("/home/ubunt/Downloads/MitoVizR/")
 # Reference Sequence (FASTA) - NC_012920.1
 mtDNAfasta <- entrez_fetch(
   db      = "nucleotide",
@@ -150,8 +150,11 @@ genes_db$strand[genes_db$type == "D-loop"] <- "Both"
 
 
 # Variant DB (ClinVar updated Dec 1 2025) --------------------------------------
-
-variant_db = fread(cmd = paste("zcat", "mitochondria_clinvar.vcf.gz", "| grep '^MT'"), sep = "\t", header = FALSE)
+variant_db = fread(
+  cmd = paste("zcat", here("mitochondria_clinvar.vcf.gz"), "| grep '^MT'"), 
+  sep = "\t", 
+  header = FALSE
+)
 names(variant_db) = c("CHR", "Pos", "ID", "Ref", "Alt", "QUAL", "FILTER", "INFO")
 
 max_fields <- max(lengths(strsplit(variant_db$INFO, ";")))   # how many columns at most?
